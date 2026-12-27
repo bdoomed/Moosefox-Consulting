@@ -1,36 +1,16 @@
-(function () {
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mobileNav = document.getElementById("mobile-nav");
-  const year = document.getElementById("year");
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  if (year) {
-    year.textContent = String(new Date().getFullYear());
-  }
-
-  if (!menuToggle || !mobileNav) {
-    return;
-  }
-
-  function closeMenu() {
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open menu");
-    mobileNav.hidden = true;
-  }
-
-  menuToggle.addEventListener("click", function () {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
-    mobileNav.hidden = isOpen;
-  });
-
-  mobileNav.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", closeMenu);
-  });
-
-  window.addEventListener("resize", function () {
-    if (window.innerWidth > 720) {
-      closeMenu();
+// The button stays hidden where copying can't work.
+if (navigator.clipboard) {
+  const button = document.getElementById("copy-email");
+  const status = document.getElementById("copy-status");
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("hello@moosefox.com");
+      status.textContent = "Copied. Paste it wherever you write email.";
+    } catch {
+      status.textContent = "Couldn’t copy. Select the address above instead.";
     }
   });
-})();
+}

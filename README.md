@@ -12,7 +12,6 @@ A fast, static one-page site for GitHub Pages. No build step, no npm dependencie
 
 ## Before you go live
 
-- Update the contact email in `index.html` (`hello@moosefox.com` is a placeholder).
 - Optionally add a custom domain under **Settings → Pages → Custom domain**.
 
 ## Local preview
@@ -30,6 +29,7 @@ Then visit `http://localhost:8080`.
 ```
 index.html      Page content
 css/styles.css  Styles
-js/main.js      Mobile nav + footer year
+js/main.js      Copy-address button + footer year
+assets/fonts/   Figtree, self-hosted
 favicon.svg     Tab icon
 ```

@@ -2,170 +2,144 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Moosefox Consulting — Salesforce, HubSpot, and everything in between. Admin, integrations, reporting, and pay-as-you-go help.">
-  <title>Moosefox Consulting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moosefox Consulting | Small Salesforce and HubSpot fixes</title>
+  <meta name="description" content="Salesforce and HubSpot help for businesses without an admin. Email the problem, get an estimate, pay for the work. No retainer.">
+  <meta name="theme-color" content="#0f1420">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="#top" aria-label="Moosefox Consulting home">
-      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
-        <path d="M12 26c2-6 6-10 8-10s6 4 8 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="16" cy="17" r="1.5" fill="currentColor"/>
-        <circle cx="24" cy="17" r="1.5" fill="currentColor"/>
-        <path d="M20 8l1.5 3 3.5.5-2.5 2.5.5 3.5L20 15l-3 2.5.5-3.5-2.5-2.5 3.5-.5z" fill="currentColor" opacity="0.7"/>
-      </svg>
-      <span>Moosefox</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top" aria-label="Moosefox Consulting, back to top">Moosefox</a>
+    <nav aria-label="Main">
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
-      <a href="#contact" class="nav-cta">Say hey</a>
+      <a class="btn btn-small" href="#contact">Email me</a>
     </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-      <span></span>
-      <span></span>
-    </button>
   </header>
 
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
-    <a href="#services">Services</a>
-    <a href="#how">How it works</a>
-    <a href="#contact">Say hey</a>
-  </nav>
-
-  <main id="top">
-    <section class="hero">
-      <p class="eyebrow">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        Small team, big CRM energy
-      </p>
-      <h1>Moosefox <span class="hero-accent">Consulting</span></h1>
-      <p class="hero-tagline"><span class="tagline-accent">Salesforce, HubSpot,</span> and everything in between.</p>
-      <p class="hero-lede">
-        We keep your platforms talking, your reports honest, and your admins from quietly losing their minds.
-        No bloated retainers — just solid work when you need it.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Start a conversation</a>
-        <a class="btn btn-ghost" href="#services">See what we do</a>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <h1><span>Small CRM fixes,</span> <span>without the retainer</span></h1>
+        <p class="lede">Quick Salesforce and HubSpot help for businesses that don’t have an admin. Send the problem, get an estimate, pay for the work.</p>
+        <a class="btn" id="hero-email" href="mailto:hello@moosefox.com?subject=CRM%20problem">Email me the problem</a>
       </div>
-      <ul class="hero-stats" aria-label="Highlights">
-        <li class="stat-blue">
-          <strong>Salesforce + HubSpot</strong>
-          <span>Two ecosystems, one calm operator</span>
+      <div class="panel">
+        <h2>What I fix</h2>
+        <ul>
+          <li><a href="#salesforce">Salesforce admin<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15M2 11l6 6 6-6"/></svg></a></li>
+          <li><a href="#hubspot">HubSpot admin<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15M2 11l6 6 6-6"/></svg></a></li>
+          <li><a href="#sync">HubSpot and Salesforce sync<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15M2 11l6 6 6-6"/></svg></a></li>
+          <li><a href="#reporting">Reporting<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15M2 11l6 6 6-6"/></svg></a></li>
+          <li><a href="#integrations">Integrations<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15M2 11l6 6 6-6"/></svg></a></li>
+          <li><a href="#one-off">One-off fixes<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15M2 11l6 6 6-6"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="services wrap" id="services">
+      <div class="section-head">
+        <h2>You probably know the problem better than its name</h2>
+        <p>Find the one that sounds familiar. If none do, send it anyway. Weird is fine.</p>
+      </div>
+      <ul class="service-list">
+        <li id="salesforce">
+          <p class="symptom">“Nobody knows how this works, but it's broken.”</p>
+          <div>
+            <h3>Salesforce admin</h3>
+            <p>Flows, fields, permissions, and cleanup. The unglamorous stuff that keeps sales running.</p>
+          </div>
         </li>
-        <li class="stat-red">
-          <strong>Pay as you go</strong>
-          <span>Use us when you need us</span>
+        <li id="hubspot">
+          <p class="symptom">“I feel like this should be doable...”</p>
+          <div>
+            <h3>HubSpot admin</h3>
+            <p>Portals, pipelines, lifecycle stages, and the occasional workflow with a grudge.</p>
+          </div>
         </li>
-        <li class="stat-mix">
-          <strong>No drama</strong>
-          <span>Clear updates, fast turnarounds</span>
+        <li id="sync">
+          <p class="symptom">“Why don't these records match up?”</p>
+          <div>
+            <h3>HubSpot and Salesforce sync</h3>
+            <p>Two-way sync, field mapping, and conflict rules, so the two sides stop playing telephone.</p>
+          </div>
+        </li>
+        <li id="reporting">
+          <p class="symptom">“Where did that number come from?”</p>
+          <div>
+            <h3>Reporting</h3>
+            <p>Dashboards people actually open, with numbers you can explain out loud.</p>
+          </div>
+        </li>
+        <li id="integrations">
+          <p class="symptom">“We copy this over by hand.”</p>
+          <div>
+            <h3>Integrations</h3>
+            <p>I connect the tools you already pay for. Zapier, an API, middleware: whatever gets the job done.</p>
+          </div>
+        </li>
+        <li id="one-off">
+          <p class="symptom">“Can you just…?”</p>
+          <div>
+            <h3>One-off fixes</h3>
+            <p>Usually, yes. Audits, second opinions, and the odd jobs bigger firms turn down.</p>
+          </div>
         </li>
       </ul>
     </section>
 
-    <section id="services" class="section services">
-      <div class="section-head">
-        <p class="section-label">Services</p>
-        <h2>Whatever your stack is doing — we can probably fix, connect, or explain it.</h2>
-      </div>
-      <div class="service-grid">
-        <article class="card">
-          <div class="card-icon card-icon-blue" aria-hidden="true">☁</div>
-          <h3>Salesforce admin</h3>
-          <p>Flows, fields, permissions, cleanup — the unglamorous stuff that keeps revenue teams running.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon card-icon-red" aria-hidden="true">◉</div>
-          <h3>HubSpot admin</h3>
-          <p>Portals, pipelines, lifecycle stages, and the occasional “why is this workflow mad at me?”</p>
-        </article>
-        <article class="card">
-          <div class="card-icon card-icon-mix" aria-hidden="true">⇄</div>
-          <h3>HubSpot ↔ Salesforce sync</h3>
-          <p>Bi-directional sync, field mapping, conflict rules — so marketing and sales stop playing telephone.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon card-icon-blue" aria-hidden="true">▤</div>
-          <h3>Reporting</h3>
-          <p>Dashboards people actually open. KPIs that mean something. Fewer mystery numbers in Slack.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon card-icon-red" aria-hidden="true">⎘</div>
-          <h3>Integrations</h3>
-          <p>Connect the tools you already pay for. Zapier, APIs, middleware — whatever gets the job done.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon card-icon-mix" aria-hidden="true">⚡</div>
-          <h3>Ad-hoc assistance</h3>
-          <p>Stuck on something weird? One-off fixes, audits, second opinions, and “can you just…?” requests.</p>
-        </article>
+    <section class="how" id="how">
+      <div class="wrap how-grid">
+        <div class="how-intro">
+          <h2>Not every problem needs a <span class="nowrap">six-month</span> contract</h2>
+          <p>So there isn’t one. You pay as you go, for the work you actually need. No monthly minimum, no “strategic partnership.”</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Tell me what’s broken, or just boring</h3>
+            <p>A few sentences, a screenshot, or a Loom rant. I’ve seen worse.</p>
+          </li>
+          <li>
+            <h3>I send a quick estimate</h3>
+            <p>What I’d do, what it would cost, and when. You decide if it’s worth it.</p>
+          </li>
+          <li>
+            <h3>I fix it, you get back to work</h3>
+            <p>You pay for that job. Come back when the CRM gets spicy again.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="how" class="section how">
-      <div class="section-head">
-        <p class="section-label">How it works</p>
-        <h2>Pay-as-you-go, because not every problem needs a six-month contract.</h2>
+    <section class="contact wrap" id="contact">
+      <div>
+        <h2>What’s it doing now?</h2>
+        <p>You don’t need the right words for it. These help if you have them:</p>
+        <ul class="include">
+          <li>Whether it’s Salesforce, HubSpot, or both</li>
+          <li>What you expected to happen</li>
+          <li>What happened instead, ideally with a screenshot</li>
+        </ul>
       </div>
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num">01</span>
-          <div>
-            <h3>Tell us what’s broken (or boring)</h3>
-            <p>Send a note with context, screenshots, or a Loom rant. We’ve seen worse.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num">02</span>
-          <div>
-            <h3>We scope it fast</h3>
-            <p>Quick estimate, clear timeline, no surprise scope creep speeches.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num">03</span>
-          <div>
-            <h3>We ship, you breathe</h3>
-            <p>Work gets done. You pay for what you use. Come back whenever the CRM gets spicy again.</p>
-          </div>
-        </li>
-      </ol>
-      <aside class="billing-card">
-        <p class="billing-label">Billing structure</p>
-        <h3>Pay-as-you-go</h3>
-        <p>No monthly minimums. No “strategic partnership” handcuffs. Just straightforward help, billed for the work you actually need.</p>
-      </aside>
-    </section>
-
-    <section id="contact" class="section contact">
-      <div class="contact-inner">
-        <div class="contact-copy">
-          <p class="section-label">Contact</p>
-          <h2>Ready when you are.</h2>
-          <p class="contact-lede">
-            Drop a line about your Salesforce, HubSpot, or “something in between” situation.
-            We’ll get back to you faster than your last integration sync.
-          </p>
+      <div class="contact-actions">
+        <a class="address" href="mailto:hello@moosefox.com?subject=CRM%20problem">hello@moosefox.com</a>
+        <div class="contact-buttons">
+          <a class="btn" href="mailto:hello@moosefox.com?subject=CRM%20problem">Email me the problem</a>
+          <button class="btn btn-quiet" id="copy-email" type="button" hidden>Copy address</button>
         </div>
-        <div class="contact-actions">
-          <a class="btn btn-primary btn-large" href="mailto:hello@moosefox.com">hello@moosefox.com</a>
-        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="year"></span> Moosefox Consulting</p>
-    <p class="footer-tag">Built for teams who’d rather ship than sit in another platform demo.</p>
+  <footer class="wrap">
+    <p>© <span id="year">2026</span> Moosefox Consulting</p>
+    <p>For people who’d rather run a business than sit in another platform demo.</p>
   </footer>
 
   <script src="js/main.js" defer></script>
