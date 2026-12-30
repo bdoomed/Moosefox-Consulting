@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cyberpunk Gig Dice Table</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#111;color:#111;font:500 16px/1.3 "Chakra Petch","Trebuchet MS",sans-serif;display:grid;grid-template-rows:minmax(230px,1fr) auto minmax(230px,1fr);-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px #111}
+.half{position:relative;display:flex;flex-direction:column;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+#h0{background:#b8ad25}#h0.on{background:#f7e70f}
+#h1{background:#3a98a5}#h1.on{background:#3fd3e6}
+#h1{flex-direction:column-reverse}
+.flip #h1{flex-direction:column;transform:rotate(180deg)}
+.gigs{flex:1;display:flex;flex-wrap:wrap;gap:8px 12px;align-content:center;justify-content:center;padding:6px 0;overflow:auto}
+.gigs p{margin:0;align-self:center;text-align:center;max-width:32ch}
+.over .gigs{outline:4px dashed #111;outline-offset:-4px}
+.side{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}
+.who{display:flex;align-items:center;gap:14px;flex:1 1 280px}
+.who h2{margin:0;font-size:20px;line-height:1.1;overflow-wrap:anywhere}
+.pips{display:flex;gap:4px;margin-top:5px}
+.pips i{width:15px;height:9px;border:2px solid #111;transform:skewX(-20deg)}.pips i.f{background:#111}
+.cred{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.05;text-align:right}
+.cred b{font-size:46px;line-height:1;min-width:1.2em;text-align:left;font-variant-numeric:tabular-nums}
+.fix{display:flex;gap:4px;align-items:center;justify-content:center;min-height:54px;flex:0 1 340px;border:2px solid #1115;padding:2px 6px}
+.fix span{font-size:14px}
+.die{background:none;padding:0;touch-action:none;cursor:grab;line-height:1;flex:none;font-size:13px;font-weight:700}
+.die svg{display:block;width:100%;overflow:visible;pointer-events:none}
+.fix .die{width:46px}
+.gigs .die{width:clamp(58px,13vmin,110px)}
+.die text{font:700 32px "Chakra Petch",sans-serif;text-anchor:middle;dominant-baseline:central}
+.lock{opacity:.35}.drag{opacity:.2}.sel svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 5px #fff)}
+.ghost{position:fixed;z-index:9;pointer-events:none;margin:0;transform:translate(-50%,-50%) scale(1.15)}
+.roll svg{animation:r .55s ease-out}
+@keyframes r{from{transform:rotate(-540deg) scale(.5)}70%{transform:rotate(20deg) scale(1.2)}}
+.edit{position:absolute;inset:auto 0 0;background:#111;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;z-index:2}
+#h1 .edit{inset:0 0 auto}.flip #h1 .edit{inset:auto 0 0}
+.edit button,#bar button,dialog button{background:#333;color:#fff;padding:0 13px;font-weight:700}
+.edit b{font-size:28px;min-width:2ch;text-align:center}
+.edit .n{font-size:24px;width:48px;padding:0}
+#bar{background:#111;color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;min-height:62px}
+#msg{flex:1 1 200px;margin:0;font-size:17px;font-weight:700}
+#bar .go,dialog .go,.edit .go{background:#e3163f}
+button:disabled{opacity:.4;cursor:default}
+dialog{border:0;padding:20px;width:min(460px,calc(100% - 32px));max-height:88%;overflow:auto;background:#fff;color:#111}
+dialog::backdrop{background:#000a}
+dialog h1{margin:0 0 14px;font-size:32px;line-height:1.05}dialog h2{font-size:18px;margin:18px 0 6px}
+dialog label{display:block;margin-bottom:10px}
+dialog input[type=text]{display:block;width:100%;height:44px;border:2px solid #111;background:#fff;padding:0 10px}
+dialog .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:24px;height:24px;accent-color:#e3163f}
+dialog ul,dialog ol{margin:0;padding-left:20px}dialog li{margin-bottom:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.half{padding-block:6px}.cred b{font-size:38px}.who{flex-basis:100%}.fix{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.roll svg{animation:none}}
+</style></head><body>
+<section class="half" id="h1" data-s="1"></section>
+<div id="bar"><p id="msg" aria-live="polite"></p><span class="row" id="ctl"></span></div>
+<section class="half" id="h0" data-s="0"></section>
+<dialog id="menu"><h1>Cyberpunk Gig Dice Table</h1>
+<label>Bottom player<input type="text" id="n0" maxlength="14" autocomplete="off"></label>
+<label>Top player<input type="text" id="n1" maxlength="14" autocomplete="off"></label>
+<label class="ck"><input type="checkbox" id="flip">Sitting face to face (turn the top half around)</label>
+<div class="row"><button id="new">New game</button><button id="close" class="go">Back to table</button></div>
+<h2>How the table works</h2>
+<ul><li>Tap a fixer die, or drag it into your Gigs, to roll it in. The d20 unlocks last.</li>
+<li>Drag a die across the bar to steal it. Its value stays put.</li>
+<li>Tap a die in play to raise, lower or reroll it.</li>
+<li>A Unit steals 1 Gig, plus 1 more for every full 10 power. At 0 power it steals none.</li>
+<li>Start your turn with 7 Gigs to win. In overtime, reaching 7 wins on the spot.</li></ul>
+<h2>Game log</h2><ol id="log" reversed></ol></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),SIDES=[4,6,8,10,12,20],KEY='gig-table-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh=(names=['Player 1','Player 2'],face=true)=>({names,face,dice:[0,1].flatMap(o=>SIDES.map(s=>({id:o+'-'+s,o,s,side:o,v:null}))),active:null,turn:0,streak:0,ot:false,gained:0,win:null,first:null,order:0,log:[]});
+let S=fresh(),U=[],sel=null,note='',noteT,rolling=null;
+const rnd=n=>{const a=new Uint32Array(1),m=2**32-2**32%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n+1};
+const gigs=p=>S.dice.filter(d=>d.v!==null&&d.side===p).sort((a,b)=>a.n-b.n);
+const fixer=p=>S.dice.filter(d=>d.v===null&&d.o===p);
+const get=id=>S.dice.find(d=>d.id===id);
+
+/* dice drawing: outline facets, lit from the upper left */
+const pt=(r,a)=>[50+r*Math.cos(a*Math.PI/180),50+r*Math.sin(a*Math.PI/180)];
+const F={4:[[[50,6],[96,86],[4,86]],[[4,86],[96,86],[87,96],[13,96]]],
+6:[[[8,24],[76,24],[76,92],[8,92]],[[8,24],[24,8],[92,8],[76,24]],[[76,24],[92,8],[92,76],[76,92]]],
+8:[[[50,3],[94,72],[6,72]],[[50,3],[6,28],[6,72]],[[50,3],[94,28],[94,72]],[[6,72],[94,72],[50,97]]],
+10:[[[50,3],[82,58],[50,76],[18,58]],[[50,3],[5,40],[5,60],[18,58]],[[50,3],[95,40],[95,60],[82,58]],[[5,60],[18,58],[50,76],[50,97]],[[95,60],[82,58],[50,76],[50,97]]]};
+{const o=[...Array(10)].map((_,i)=>pt(47,-90+36*i)),n=[...Array(5)].map((_,i)=>pt(30,-90+72*i));
+F[12]=[n,...n.map((p,i)=>[p,o[2*i],o[2*i+1],o[(2*i+2)%10],n[(i+1)%5]])];
+const h=[...Array(6)].map((_,i)=>pt(48,-90+60*i)),[a,b,c]=[-90,30,150].map(x=>pt(32,x));
+F[20]=[[a,b,c],[a,h[0],h[1]],[a,h[1],b],[b,h[1],h[2]],[b,h[2],h[3]],[b,h[3],c],[c,h[3],h[4]],[c,h[4],h[5]],[c,h[5],a],[a,h[5],h[0]]];}
+const NUM={4:[50,63],6:[42,59],8:[50,51],10:[50,47],12:[50,51],20:[50,54]};
+const art=(d,t)=>{const base=d.o?'#d3123a':'#1d1b1a',ink=d.o?'#fff':'#f7e70f';
+return `<svg viewBox="0 0 100 100" aria-hidden="true">`+F[d.s].map((f,i)=>{const x=f.reduce((a,p)=>a+p[0],0)/f.length-50,y=f.reduce((a,p)=>a+p[1],0)/f.length-50,l=i?-(x*.5+y*.85)/46:0,p=f.map(q=>q.map(z=>z.toFixed(1)).join()).join(' ');
+return `<polygon points="${p}" fill="${base}"/><polygon points="${p}" fill="${l>0?'#fff':'#000'}" fill-opacity="${(Math.abs(l)*.42).toFixed(2)}" stroke="${ink}" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/>`}).join('')+
+`<text x="${NUM[d.s][0]}" y="${NUM[d.s][1]}" fill="${ink}" ${d.v===null?'style="font-size:25px"':''}>${t}</text></svg>`};
+const locked=d=>d.s===20&&fixer(d.o).length>1;
+const die=d=>{const f=d.v===null;return `<button class="die ${f&&locked(d)?'lock':''} ${sel===d.id?'sel':''} ${rolling===d.id?'roll':''}" id="d${d.id}" data-d="${d.id}" aria-label="${f?`Roll in d${d.s}`:`d${d.s} showing ${d.v}`}">${art(d,f?'d'+d.s:d.v)}${f?'':'d'+d.s}</button>`};
+
+function draw(){
+ const keep=document.activeElement?.id;
+ document.body.classList.toggle('flip',S.face);
+ for(const p of[0,1]){
+  const g=gigs(p),x=fixer(p),e=sel&&get(sel),h=$('h'+p),busy=rolling&&get(rolling).side===p;
+  h.classList.toggle('on',S.active===p||S.active===null);
+  h.innerHTML=`<div class="gigs">${g.map(die).join('')||`<p>${S.active===null?'':'No Gigs yet. Roll one in from the fixer.'}</p>`}</div>
+  <div class="side"><div class="who"><div><h2>${esc(S.names[p])}</h2><div class="pips" role="img" aria-label="${g.length} of 7 Gigs">${[...Array(Math.max(7,g.length))].map((_,i)=>`<i class="${i<g.length?'f':''}"></i>`).join('')}</div></div>
+  <div class="cred">Street<br>Cred<b>${busy?'?':g.length?g.reduce((a,d)=>a+d.v,0):'–'}</b></div></div>
+  <div class="fix" data-fix="${p}">${x.map(die).join('')||'<span>Fixer is empty</span>'}</div></div>`+
+  (e&&e.v!==null&&e.side===p?`<div class="edit"><span>d${e.s}</span><button data-a="min" ${e.v===1?'disabled':''}>Min</button><button class="n" id="dn" data-a="dn" aria-label="Lower by 1" ${e.v===1?'disabled':''}>−</button><b>${e.v}</b><button class="n" id="up" data-a="up" aria-label="Raise by 1" ${e.v===e.s?'disabled':''}>+</button><button data-a="max" ${e.v===e.s?'disabled':''}>Max</button><button data-a="roll">Reroll</button><button data-a="move">Give to ${esc(S.names[1-p])}</button><button data-a="back">Back to fixer</button><button class="go" data-a="done">Done</button></div>`:'');
+ }
+ const n=S.names,a=S.active;
+ $('msg').textContent=S.win!==null?`${n[S.win]} wins with ${gigs(S.win).length} Gigs`:note||(a===null?(S.first?`${n[0]} rolled ${S.first[0]}, ${n[1]} rolled ${S.first[1]}. ${n[S.first[0]>S.first[1]?0:1]} chooses who starts.`:'Who goes first?'):`${n[a]}, turn ${Math.ceil(S.turn/2)}${S.ot?' (overtime)':''}`);
+ const b=(id,t,c='')=>`<button id="${id}" class="${c}">${t}</button>`;
+ $('ctl').innerHTML=(U.length?b('undo','Undo'):'')+(S.win!==null?b('again','New game','go'):a===null?b('ff','Roll d20s',S.first?'':'go')+b('s0',esc(n[0])+' starts')+b('s1',esc(n[1])+' starts'):b('end','End turn','go'))+b('more','Menu');
+ if(keep&&$(keep)&&keep!=='msg')$(keep).focus({preventScroll:true});
+ try{localStorage.setItem(KEY,JSON.stringify({S,U:U.slice(-40)}))}catch{}
+}
+const say=t=>{note=t;clearTimeout(noteT);noteT=setTimeout(()=>{note='';draw()},4500);draw()};
+const mark=()=>{U.push(JSON.stringify(S));if(U.length>200)U.shift()};
+const log=t=>S.log.unshift(t);
+const check=()=>{if(S.ot&&S.win===null)for(const p of[0,1])if(gigs(p).length>=7){S.win=p;log(`${S.names[p]} wins in overtime`)}};
+function spin(d){
+ rolling=d.id;draw();const end=Date.now()+520;
+ const t=setInterval(()=>{const x=$('d'+d.id)?.querySelector('text');if(Date.now()>end||rolling!==d.id){clearInterval(t);if(rolling===d.id){rolling=null;draw()}}else if(x)x.textContent=rnd(d.s)},60);
+}
+function rollIn(d){
+ if(S.win!==null)return;
+ if(S.active===null)return say('Pick who goes first');
+ if(locked(d))return say('The d20 is always rolled last');
+ mark();d.v=rnd(d.s);d.side=d.o;d.n=++S.order;sel=null;
+ log(`${S.names[d.o]} rolled in d${d.s}: ${d.v}`);
+ note='';
+ if(d.o!==S.active)say(`It's ${S.names[S.active]}'s turn. Undo if that was a slip.`);
+ else if(++S.gained>1)say('Second Gig this turn. Undo if that was a slip.');
+ check();spin(d);
+}
+function move(d,p){mark();d.side=p;d.n=++S.order;sel=null;note='';log(`d${d.s} (${d.v}) went to ${S.names[p]}`);check();draw()}
+function back(d){mark();d.v=null;d.side=d.o;sel=null;log(`d${d.s} went back to ${S.names[d.o]}'s fixer`);draw()}
+function begin(p){S.active=p;S.turn++;S.gained=0;S.streak=fixer(p).length?0:S.streak+1;
+ if(S.win===null&&gigs(p).length>=7){S.win=p;log(`${S.names[p]} started a turn with 7 Gigs and wins`)}}
+function restart(){mark();const l=S;S=fresh(l.names,l.face);sel=null;rolling=null;note='';draw()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b){if(sel&&!e.target.closest('.edit')){sel=null;draw()}return}
+ const a=b.dataset.a,d=sel&&get(sel);
+ if(b.dataset.d){if(b.dataset.moved)return;const x=get(b.dataset.d);if(x.v===null)rollIn(x);else{sel=sel===x.id?null:x.id;draw()}return}
+ if(a&&d){
+  if(a==='done'){sel=null;return draw()}
+  if(a==='move')return move(d,1-d.side);
+  if(a==='back')return back(d);
+  mark();const o=d.v;d.v=a==='min'?1:a==='max'?d.s:a==='up'?d.v+1:a==='dn'?d.v-1:rnd(d.s);
+  log(`${S.names[d.side]}'s d${d.s}: ${o} to ${d.v}${a==='roll'?' (reroll)':''}`);
+  return a==='roll'?spin(d):draw();
+ }
+ switch(b.id){
+ case'undo':{const l=S;S=JSON.parse(U.pop());S.names=l.names;S.face=l.face;sel=null;rolling=null;note='';draw();break}
+ case'ff':{mark();let x,y;do{x=rnd(20);y=rnd(20)}while(x===y);S.first=[x,y];log(`First-player roll: ${S.names[0]} ${x}, ${S.names[1]} ${y}`);draw();break}
+ case's0':case's1':{mark();const p=+b.id[1];begin(p);log(`${S.names[p]} goes first`);say(`${S.names[p]}: spend your 2 leftmost Legends`);break}
+ case'end':{mark();sel=null;const p=S.active;let t='';
+  if(!S.gained&&fixer(p).length)t=`${S.names[p]} didn't roll in a Gig. Undo if that was a slip.`;
+  log(`${S.names[p]} ended turn ${Math.ceil(S.turn/2)}`);
+  if(S.streak>=2&&!S.ot){S.ot=true;log('Overtime begins');t='Overtime! First to 7 Gigs wins.'}
+  check();begin(1-p);note='';t?say(t):draw();break}
+ case'again':restart();break;
+ case'new':$('menu').close();restart();break;
+ case'close':$('menu').close();break;
+ case'more':$('n0').value=S.names[0];$('n1').value=S.names[1];$('flip').checked=S.face;$('log').innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Nothing yet</li>';$('menu').showModal();
+ }
+});
+for(const p of[0,1])$('n'+p).addEventListener('input',e=>{S.names[p]=e.target.value.trim()||'Player '+(p+1);draw()});
+$('flip').addEventListener('change',e=>{S.face=e.target.checked;draw()});
+
+/* drag */
+let D=null;
+const halfAt=(x,y)=>document.elementFromPoint(x,y)?.closest('.half');
+const clear=()=>document.querySelectorAll('.over').forEach(h=>h.classList.remove('over'));
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.die');if(!b||D||e.button)return;delete b.dataset.moved;D={id:b.dataset.d,b,x:e.clientX,y:e.clientY,p:e.pointerId}});
+document.addEventListener('pointermove',e=>{
+ if(!D||e.pointerId!==D.p)return;
+ if(!D.g){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<8)return;
+  D.g=D.b.cloneNode(true);D.g.removeAttribute('id');D.g.classList.add('ghost');D.g.style.width=D.b.offsetWidth+'px';document.body.append(D.g);D.b.classList.add('drag')}
+ D.g.style.left=e.clientX+'px';D.g.style.top=e.clientY+'px';clear();halfAt(e.clientX,e.clientY)?.classList.add('over');
+});
+const drop=e=>{
+ if(!D||e.pointerId!==D.p)return;const c=D;D=null;if(!c.g)return;
+ c.g.remove();c.b.classList.remove('drag');c.b.dataset.moved=1;setTimeout(()=>delete c.b.dataset.moved,50);clear();
+ if(e.type==='pointercancel')return;
+ const el=document.elementFromPoint(e.clientX,e.clientY),h=el?.closest('.half'),f=el?.closest('.fix'),d=get(c.id);if(!h||!d)return;
+ const p=+h.dataset.s;
+ if(d.v===null){if(p!==d.o)say('Roll it into its own side first, then drag it across');else if(!f)rollIn(d)}
+ else if(f&&+f.dataset.fix===d.o)back(d);
+ else if(p!==d.side)move(d,p);
+};
+document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+
+{let v;try{v=JSON.parse(localStorage.getItem(KEY))}catch{}if(v?.S?.dice){S=v.S;S.face??=true;U=v.U||[]}draw()}
+}
+</script></body></html>
